@@ -6,7 +6,10 @@ pygame.init()
 # Set the dimensions of the window
 LARGURA = 450
 ALTURA = 800
+
 FPS = 60  
+GRAVIDADE = 500
+RESTITUICAO = 0.8
 
 # Create the window and return the surface object
 tela = pygame.display.set_mode((LARGURA, ALTURA))
@@ -25,7 +28,7 @@ bola_y = ALTURA // 2
 
 # Set the initial speed of the ball, pixels per second
 velocidade_x = 100
-velocidade_y = 150
+velocidade_y = 0
 
 
 raio = 20
@@ -44,26 +47,27 @@ while executando:
             executando = False
 
     # Update the position of the ball based on its speed and the time elapsed
+    velocidade_y += GRAVIDADE * dt
     bola_x += velocidade_x * dt
     bola_y += velocidade_y * dt
 
     # Check for collisions with the window boundaries and reverse the speed if necessary
     if bola_x + raio >= LARGURA:
         bola_x = LARGURA - raio
-        velocidade_x = -velocidade_x
+        velocidade_x = -velocidade_x * RESTITUICAO
 
     elif bola_x - raio <= 0:
         bola_x = raio
-        velocidade_x = -velocidade_x
+        velocidade_x = -velocidade_x * RESTITUICAO
 
 
     if bola_y + raio >= ALTURA:
         bola_y = ALTURA - raio
-        velocidade_y = -velocidade_y
+        velocidade_y = -velocidade_y * RESTITUICAO
 
     elif bola_y - raio <= 0:
         bola_y = raio
-        velocidade_y = -velocidade_y
+        velocidade_y = -velocidade_y * RESTITUICAO
 
 
     # Fill the window with a color (RGB)
